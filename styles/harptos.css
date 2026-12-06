@@ -1,6 +1,6 @@
 /* Open Roll 5e: Harptos. The calendar window is a parchment page: serif type, rust headings, the
-   days as three tendays, two months side by side, the festival days green in the grid and as
-   labelled banners under the month they follow. */
+   days as three tendays, one month at a time, each feast day green (its info on mouseover) and
+   a labelled banner under its month. */
 
 .harptos-css-probe {
   display: flex;
@@ -80,21 +80,15 @@ body.cardcatalogue-tab-icons #sidebar-tabs .harptos-tab-icon::before {
   color: var(--hp-rust-deep);
 }
 
-.harptos-months {
+.harptos-nav {
   display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.harptos-month-panel {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .harptos-month {
+  flex: 1;
   text-align: center;
 }
 
@@ -115,7 +109,6 @@ body.cardcatalogue-tab-icons #sidebar-tabs .harptos-tab-icon::before {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.45);
   color: var(--hp-rust);
-  margin-top: 0.4rem;
   box-shadow: none;
   cursor: pointer;
 }
@@ -149,6 +142,15 @@ body.cardcatalogue-tab-icons #sidebar-tabs .harptos-tab-icon::before {
   font-size: 1.05rem;
 }
 
+/* A feast day: green, its info on mouseover. */
+.harptos-day.is-feast {
+  border-color: var(--hp-green-deep);
+  background: var(--hp-green);
+  color: #fffbea;
+  font-weight: bold;
+  cursor: help;
+}
+
 .harptos-day.is-today {
   background: var(--hp-rust);
   border-color: var(--hp-rust-deep);
@@ -157,26 +159,6 @@ body.cardcatalogue-tab-icons #sidebar-tabs .harptos-tab-icon::before {
   box-shadow:
     0 0 0 2px var(--hp-paper),
     0 0 0 4px var(--hp-rust);
-}
-
-/* A festival in the grid: a green day after 30, three squares wide, its info on mouseover. */
-.harptos-day.is-festival {
-  grid-column: span 3;
-  aspect-ratio: auto;
-  min-height: 2.6rem;
-  padding: 0.2rem 0.4rem;
-  border-color: var(--hp-green-deep);
-  background: var(--hp-green);
-  color: #fffbea;
-  font-size: 0.85rem;
-  font-weight: bold;
-  text-align: center;
-  cursor: help;
-}
-
-.harptos-day.is-festival.is-today {
-  background: var(--hp-rust);
-  border-color: var(--hp-rust-deep);
 }
 
 .harptos-festivals {

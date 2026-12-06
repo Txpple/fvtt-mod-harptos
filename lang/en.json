@@ -3,20 +3,18 @@
     "title": "Calendar of Harptos",
     "tab": "Calendar",
     "todayIs": "Today is",
-    "date": {
-      "day": "{day} {month}, {year} DR",
-      "festival": "{festival}, {year} DR"
-    },
+    "date": "{day} {month}, {year} DR",
     "year": "{year} DR",
     "festivalDay": "Festival day",
     "prev": "Previous month",
     "next": {
       "month": "Next month",
-      "tomorrow": "Next festival: {festival}, tomorrow",
-      "inDays": "Next festival: {festival}, in {days} days"
+      "tomorrow": "Next festival: {feast}, tomorrow",
+      "inDays": "Next festival: {feast}, in {days} days"
     },
     "back": "Back a day",
     "forward": "Forward a day",
+    "gmOnly": "GM only",
     "months": {
       "hammer": "Hammer",
       "alturiak": "Alturiak",
@@ -31,22 +29,19 @@
       "uktar": "Uktar",
       "nightal": "Nightal"
     },
-    "festivals": {
-      "midwinter": "Midwinter",
-      "greengrass": "Greengrass",
-      "midsummer": "Midsummer",
-      "shieldmeet": "Shieldmeet",
-      "highharvestide": "Highharvestide",
-      "feastOfTheMoon": "The Feast of the Moon"
-    },
-    "gmOnly": "GM only",
-    "festivalInfo": {
-      "midwinter": "Midwinter, the day after 30 {month}. The middle of winter: a day for making plans and renewing old ties.",
-      "greengrass": "Greengrass, the day after 30 {month}. The first day of spring, welcomed with flowers.",
-      "midsummer": "Midsummer, the day after 30 {month}. A night of feasting, music and love.",
-      "shieldmeet": "Shieldmeet, the day after Midsummer, once every four years. A day of open councils and renewed agreements.",
-      "highharvestide": "Highharvestide, the day after 30 {month}. The harvest feast, before the roads close for winter.",
-      "feastOfTheMoon": "The Feast of the Moon, the day after 30 {month}. A day for remembering the dead and telling their stories."
+    "feasts": {
+      "springFeast": {
+        "name": "The Spring Feast",
+        "info": "The spring feast, 29 Tarsakh. Fair day: the road to the mines reopens and the mule trains go up."
+      },
+      "midsummerFeast": {
+        "name": "The Midsummer Feast",
+        "info": "The midsummer feast, 30 Flamerule. The first harvest is in."
+      },
+      "harvestFeast": {
+        "name": "The Harvest Feast",
+        "info": "The harvest feast, 30 Eleint. The vintage is pressed, before the road closes for winter."
+      }
     }
   }
 }

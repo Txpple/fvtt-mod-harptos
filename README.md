@@ -7,10 +7,11 @@ players can turn the months to see what is coming, and only a GM can change what
 ## How it works
 
 - **The button.** A calendar button on the sidebar's strip, directly after Scenes.
-- **The window.** Two months side by side, the page and the one after it: thirty days in three tendays, today
-  marked. A festival day that follows the month (Midwinter, Greengrass, Midsummer, Shieldmeet in its years,
-  Highharvestide, the Feast of the Moon) is a green day after 30 in the grid, with what it is on mouseover, and a
-  labelled banner under that month. The top says what day it is and names the next festival and how many days off it is.
+- **The window.** One month at a time: thirty days in three tendays, today marked. The calendar is the one the
+  Echoes of Halruaa table keeps: Harptos's months, 360 days a year, and none of Harptos's days between the months.
+  Its festivals are three feasts, each a green day with what it is on mouseover and a labelled banner under its
+  month: the spring feast on 29 Tarsakh, the midsummer feast on 30 Flamerule, the harvest feast on 30 Eleint. The
+  top says what day it is and names the next festival and how many days off it is.
 - **Turning the months.** Anyone flips back and forward through the months and years; that changes nothing but
   their own window.
 - **Moving the date.** Only a GM's window has _Back a day_ and _Forward a day_.

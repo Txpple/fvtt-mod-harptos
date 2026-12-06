@@ -2,7 +2,7 @@
   "id": "fvtt-mod-harptos",
   "title": "Open Roll 5e: Harptos",
   "description": "The Forgotten Realms calendar on the sidebar: a calendar button directly after Scenes opens the Calendar of Harptos on the table's date, every festival labelled and the next one named. Players turn the months; only a GM moves the date. The date is the module's own: it never touches Foundry's world time or any timer.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "authors": [
     {
       "name": "Matthew Sippel"
@@ -27,7 +27,7 @@
   },
   "url": "https://github.com/Txpple/fvtt-mod-harptos",
   "manifest": "https://github.com/Txpple/fvtt-mod-harptos/releases/latest/download/module.json",
-  "download": "https://github.com/Txpple/fvtt-mod-harptos/releases/download/v0.1.3/fvtt-mod-harptos.zip",
+  "download": "https://github.com/Txpple/fvtt-mod-harptos/releases/download/v0.1.4/fvtt-mod-harptos.zip",
   "readme": "https://github.com/Txpple/fvtt-mod-harptos#readme",
   "license": "MIT"
 }

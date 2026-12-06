@@ -18,7 +18,7 @@ Hooks.once("init", () => {
     config: false,
     type: Object,
     // 20 Flamerule 1492 DR: the year and the day of the year, counted from 0 (decide/harptos.js).
-    default: { year: 1492, day: 201 },
+    default: { year: 1492, day: 199 },
     onChange: () => CalendarWindow.refresh()
   });
 
