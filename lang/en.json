@@ -1,94 +1,43 @@
 {
   "fvtt-mod-harptos": {
-    "settings": {
-      "enabled": {
-        "name": "Enabled",
-        "hint": "Puts the world's clock on the Calendar of Harptos and the calendar button on the sidebar. Off leaves the world exactly as Foundry and the system have it."
-      }
-    },
     "title": "Calendar of Harptos",
     "tab": "Calendar",
-    "notReady": "The calendar is not set up in this world yet.",
-    "notReadyGm": "The Calendar of Harptos could not be put on the world's clock. It needs the dnd5e system, version 5.2 or later.",
+    "todayIs": "Today is",
     "date": {
       "day": "{day} {month}, {year} DR",
       "festival": "{festival}, {year} DR"
     },
     "year": "{year} DR",
-    "shieldmeetYear": "a Shieldmeet year",
-    "where": "after {day} {month}",
     "festivalDay": "Festival day",
-    "festivalsOf": "Festivals of {year} DR",
-    "today": {
-      "label": "Today is",
-      "mark": "today"
-    },
+    "prev": "Previous month",
     "next": {
-      "label": "Next festival:",
-      "tomorrow": "tomorrow",
-      "inDays": "in {days} days"
+      "month": "Next month",
+      "tomorrow": "Next festival: {festival}, tomorrow",
+      "inDays": "Next festival: {festival}, in {days} days"
     },
-    "nav": {
-      "prev": "Previous month",
-      "next": "Next month",
-      "home": "Back to today"
-    },
-    "tendays": {
-      "0": "First tenday",
-      "1": "Second tenday",
-      "2": "Third tenday"
-    },
-    "gm": {
-      "label": "GM only",
-      "back": "Back a day",
-      "forward": "Forward a day",
-      "tenday": "Forward a tenday",
-      "set": "Set today to",
-      "hint": "Click a day to pick it, then set it as today.",
-      "confirmTitle": "Change the date?",
-      "confirm": "Today is <strong>{from}</strong>. Change it to <strong>{to}</strong>? Every player sees the new date at once.",
-      "failed": "The date could not be changed."
-    },
+    "back": "Back a day",
+    "forward": "Forward a day",
     "months": {
-      "hammer": { "name": "Hammer", "common": "Deepwinter" },
-      "alturiak": { "name": "Alturiak", "common": "The Claw of Winter" },
-      "ches": { "name": "Ches", "common": "The Claw of the Sunsets" },
-      "tarsakh": { "name": "Tarsakh", "common": "The Claw of the Storms" },
-      "mirtul": { "name": "Mirtul", "common": "The Melting" },
-      "kythorn": { "name": "Kythorn", "common": "The Time of Flowers" },
-      "flamerule": { "name": "Flamerule", "common": "Summertide" },
-      "eleasis": { "name": "Eleasis", "common": "Highsun" },
-      "eleint": { "name": "Eleint", "common": "The Fading" },
-      "marpenoth": { "name": "Marpenoth", "common": "Leaffall" },
-      "uktar": { "name": "Uktar", "common": "The Rotting" },
-      "nightal": { "name": "Nightal", "common": "The Drawing Down" }
+      "hammer": "Hammer",
+      "alturiak": "Alturiak",
+      "ches": "Ches",
+      "tarsakh": "Tarsakh",
+      "mirtul": "Mirtul",
+      "kythorn": "Kythorn",
+      "flamerule": "Flamerule",
+      "eleasis": "Eleasis",
+      "eleint": "Eleint",
+      "marpenoth": "Marpenoth",
+      "uktar": "Uktar",
+      "nightal": "Nightal"
     },
     "festivals": {
-      "midwinter": {
-        "name": "Midwinter",
-        "note": "The middle of winter. A day for making plans and renewing old ties."
-      },
-      "greengrass": {
-        "name": "Greengrass",
-        "note": "The first day of spring. Flowers are worn and laid out to welcome it."
-      },
-      "midsummer": {
-        "name": "Midsummer",
-        "note": "A night of feasting, music and love."
-      },
-      "shieldmeet": {
-        "name": "Shieldmeet",
-        "note": "The day after Midsummer, once every four years. A day of open councils and renewed agreements.",
-        "where": "the day after Midsummer"
-      },
-      "highharvestide": {
-        "name": "Highharvestide",
-        "note": "The harvest feast, before the roads close for winter."
-      },
-      "feastOfTheMoon": {
-        "name": "The Feast of the Moon",
-        "note": "A day for remembering the dead and telling their stories."
-      }
+      "midwinter": "Midwinter",
+      "greengrass": "Greengrass",
+      "midsummer": "Midsummer",
+      "shieldmeet": "Shieldmeet",
+      "highharvestide": "Highharvestide",
+      "feastOfTheMoon": "The Feast of the Moon"
     }
   }
 }

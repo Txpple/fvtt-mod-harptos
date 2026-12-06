@@ -1,78 +1,38 @@
 /**
  * Open Roll 5e: Harptos — the entry point (module.json's `esmodules`).
  *
- * Two things: the world's clock reads as the Calendar of Harptos (calendar.js), and a calendar
- * button on the sidebar's strip, directly after Scenes, opens the calendar window (window.js): a
- * month at a time, today marked, every festival labelled, the next festival named. Anyone turns
- * the pages; only a GM changes the date, which is Foundry's own world time, so there is one date
- * in the world and every client is sent it.
- *
- * The button is not a tab: no `data-tab`, no `data-action`, so the sidebar never switches,
- * expands or draws anything for it. The kit (scripts/kit/, byte-identical across the family)
- * gives the module its logger (common.js).
+ * A calendar button on the sidebar's strip, directly after Scenes, opens the Calendar of Harptos
+ * (window.js) on the table's date. The date is this module's own world setting and nothing else:
+ * it never touches Foundry's world time, the system's calendar or any timer. Anyone reads it and
+ * turns the months; only a GM can write a world setting, so only a GM moves it.
  */
 
-import { advanceDays, canSetDate, installCalendar, isInstalled, setDate, today, todayText } from "./calendar.js";
-import { log, MODULE_ID, setting, t } from "./common.js";
-import { nextFestival } from "./decide/harptos.js";
-import { CalendarWindow, dateText } from "./window.js";
-
-export { MODULE_ID, log, t, setting };
+import { log, MODULE_ID, t } from "./common.js";
+import { CalendarWindow } from "./window.js";
 
 const BUTTON_ID = "harptos-calendar-button";
 
-/* -------------------------------------------------- */
-/*  init: the setting, the calendar, the template     */
-/* -------------------------------------------------- */
-
 Hooks.once("init", () => {
-  game.settings.register(MODULE_ID, "enabled", {
-    name: `${MODULE_ID}.settings.enabled.name`,
-    hint: `${MODULE_ID}.settings.enabled.hint`,
+  game.settings.register(MODULE_ID, "date", {
     scope: "world",
-    config: true,
-    type: Boolean,
-    default: true,
-    requiresReload: true
+    config: false,
+    type: Object,
+    // 20 Flamerule 1492 DR: the year and the day of the year, counted from 0 (decide/harptos.js).
+    default: { year: 1492, day: 201 },
+    onChange: () => CalendarWindow.refresh()
   });
-
-  if (!setting("enabled")) return;
-
-  // The system has chosen its calendar by now (its init runs before a module's); this replaces it.
-  installCalendar();
 
   const load = foundry.applications?.handlebars?.loadTemplates ?? loadTemplates;
   load([`modules/${MODULE_ID}/templates/calendar.hbs`]).catch(err => log.error("preloading the template failed", err));
 });
 
-/** Anything that chose a calendar after init (a system's or another module's setup) is replaced. */
-for (const hook of ["setup", "ready"]) {
-  Hooks.once(hook, () => {
-    if (setting("enabled")) installCalendar();
-  });
-}
-
-/* -------------------------------------------------- */
-/*  The date changed: an open window follows          */
-/* -------------------------------------------------- */
-
-Hooks.on("updateWorldTime", () => {
-  if (setting("enabled")) CalendarWindow.refresh();
-});
-
-/* -------------------------------------------------- */
-/*  The calendar button on the sidebar's strip        */
-/* -------------------------------------------------- */
-
 /**
- * One button on the sidebar's strip, directly after Scenes. The strip is drawn on the sidebar's
- * first render; a later render finds the button already there. Its painted picture
- * (styles/icons/) shows only while Card Catalogue paints the other tabs (its class on the body);
- * alone, the glyph.
+ * One button on the sidebar's strip, directly after Scenes (after Chat for a player, who has no
+ * Scenes tab). It is not a tab: the sidebar never switches for it. Its painted picture shows only
+ * while Card Catalogue paints the other tabs (its class on the body); alone, the glyph.
  */
 Hooks.on("renderSidebar", app => {
   try {
-    if (!setting("enabled")) return;
     const menu = app.element?.querySelector("#sidebar-tabs menu, nav.tabs menu");
     if (!menu || menu.querySelector(`#${BUTTON_ID}`)) return;
     const li = document.createElement("li");
@@ -89,27 +49,16 @@ Hooks.on("renderSidebar", app => {
       CalendarWindow.open();
     });
     li.append(button);
-    const scenes = menu.querySelector('[data-tab="scenes"]')?.closest("li");
-    const chat = menu.querySelector('[data-tab="chat"]')?.closest("li");
-    if (scenes) scenes.after(li);
-    else if (chat) chat.after(li);
+    const after = menu.querySelector('[data-tab="scenes"]')?.closest("li") ?? menu.querySelector('[data-tab="chat"]')?.closest("li");
+    if (after) after.after(li);
     else menu.prepend(li);
   } catch (err) {
     log.error("adding the calendar button failed", err);
   }
 });
 
-/* -------------------------------------------------- */
-/*  ready: the stylesheet probe and the API           */
-/* -------------------------------------------------- */
-
-/**
- * Party Stash's probe: Foundry v14 bundles module CSS, so the honest question is whether a rule
- * of ours reaches an element. The probe class gives `flex-direction: column`, which no bare div
- * has; when it does not, the stylesheet is loaded directly.
- */
+/** Party Stash's probe: when Foundry's bundled stylesheet misses this module's, load it directly. */
 Hooks.once("ready", () => {
-  if (!setting("enabled")) return;
   try {
     const probe = document.createElement("div");
     probe.className = "harptos-css-probe";
@@ -122,36 +71,8 @@ Hooks.once("ready", () => {
       link.href = foundry.utils.getRoute(`modules/${MODULE_ID}/styles/harptos.css`);
       link.setAttribute(`data-${MODULE_ID}-fallback`, "true");
       document.head.append(link);
-      log.warn("the manifest stylesheet is not in the cascade; loading it directly.");
     }
   } catch (err) {
     log.error("the stylesheet probe failed", err);
-  }
-
-  if (!isInstalled() && game.user.isGM) ui.notifications.warn(t("notReadyGm"));
-
-  const module = game.modules.get(MODULE_ID);
-  if (module) {
-    module.api = {
-      /** Open the calendar window on today's page. */
-      open: () => CalendarWindow.open(),
-      /** Today: `{ year, month, day }` (month 0 to 11) or `{ year, festival }`; null off the calendar. */
-      today,
-      /** Today in the system's words: "20 Flamerule, 1492 DR". */
-      todayText,
-      /** A date in this module's words. */
-      dateText,
-      /** The first festival after today: `{ key, year, after, days }`. */
-      nextFestival: () => {
-        const now = today();
-        return now ? nextFestival(now) : null;
-      },
-      /** Can this user change the date? */
-      canSetDate,
-      /** GM: set the date, keeping the time of day. */
-      setDate,
-      /** GM: move the date by whole days. */
-      advanceDays
-    };
   }
 });

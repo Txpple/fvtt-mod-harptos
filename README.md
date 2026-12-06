@@ -6,24 +6,15 @@ players can turn the months to see what is coming, and only a GM can change what
 
 ## How it works
 
-- **The button.** A calendar button on the sidebar's strip, directly after Scenes. It is a button, not a tab: the
-  sidebar itself never changes.
+- **The button.** A calendar button on the sidebar's strip, directly after Scenes.
 - **The window.** One month at a time: thirty days in three tendays, today marked. A festival day that follows the
-  month (Midwinter, Greengrass, Midsummer, Highharvestide, the Feast of the Moon, and Shieldmeet in its years) is
-  drawn under it as its own labelled day, since it belongs to no month. The top of the window says what day it is
-  and names the next festival and how many days off it is; the bottom lists the year's festivals, each a click
-  away.
-- **Turning the pages.** Anyone flips back and forward through the months and the years. Turning a page changes
-  nothing but that player's own window; _Back to today_ returns to today's page.
-- **Changing the date.** A GM's window has one more strip: back a day, forward a day, forward a tenday, or click any
-  day and set it as today. Players have no such strip, and Foundry refuses the write from anyone but a GM.
-- **One date in the world.** The date is Foundry's own world time, the clock the system and every other module
-  already read. The module only says how that clock reads: it installs dnd5e's Calendar of Harptos with the years
-  counted from 0 DR, so 1492 DR is a Shieldmeet year as it should be. (dnd5e's own copy counts from 1501 DR, and
-  no year before a calendar's first can be a leap year, so there 1492 DR runs a day short.)
-
-Changing the date moves the world's clock, so anything timed by it moves too: an effect with an hour left is over
-when a day passes, exactly as with any other way of advancing time.
+  month (Midwinter, Greengrass, Midsummer, Shieldmeet in its years, Highharvestide, the Feast of the Moon) is drawn
+  under it, labelled. The top says what day it is and names the next festival and how many days off it is.
+- **Turning the months.** Anyone flips back and forward through the months and years; that changes nothing but
+  their own window.
+- **Moving the date.** Only a GM's window has _Back a day_ and _Forward a day_.
+- **The date is the calendar's own.** It is a world setting of this module and nothing else reads or writes it: the
+  module never touches Foundry's world time, the system's calendar, effect durations, rests or any other timer.
 
 ## Installation
 
@@ -33,35 +24,14 @@ Paste the manifest URL into Foundry's _Install Module_ dialog:
 https://github.com/Txpple/fvtt-mod-harptos/releases/latest/download/module.json
 ```
 
-Requires Foundry VTT v13 or v14 and the dnd5e system 5.2 or later. No other dependencies.
-
-## Settings
-
-_Game Settings → Configure Settings → Open Roll 5e: Harptos._
-
-| Setting | Default | What it does                                                                                                                                     |
-| ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Enabled | on      | Puts the world's clock on the Calendar of Harptos and the button on the sidebar. Off leaves the world exactly as Foundry and the system have it. |
-
-## For other modules and macros
-
-`game.modules.get("fvtt-mod-harptos").api`:
-
-|                                   |                                                                |
-| --------------------------------- | -------------------------------------------------------------- |
-| `open()`                          | open the calendar window on today's page                       |
-| `today()`                         | `{ year, month, day }` (month 0 to 11) or `{ year, festival }` |
-| `todayText()`                     | `"20 Flamerule, 1492 DR"`                                      |
-| `nextFestival()`                  | `{ key, year, after, days }`                                   |
-| `setDate(date)`, `advanceDays(n)` | GM only; the time of day is kept                               |
+Requires Foundry VTT v13 or v14. No settings, no dependencies.
 
 ## Repository layout
 
 ```
 module.json                    the Foundry manifest
 scripts/
-  harptos.js                   the entry point: the setting, the sidebar button, the API
-  calendar.js                  the world's clock on the Calendar of Harptos; reading and setting today
+  harptos.js                   the entry point: the date setting and the sidebar button
   window.js                    the calendar window
   decide/harptos.js            the calendar as arithmetic: no Foundry, fully tested
   kit/                         the Open Roll 5e kit: elect.js, receipt.js, log.js, the same
