@@ -1,0 +1,93 @@
+<div class="harptos-page">
+  {{#unless ready}}
+    <p class="harptos-off">{{localize "fvtt-mod-harptos.notReady"}}</p>
+    {{#if gm}}<p class="harptos-off-hint">{{localize "fvtt-mod-harptos.notReadyGm"}}</p>{{/if}}
+  {{else}}
+    <header class="harptos-today">
+      <div class="harptos-today-line">
+        <span class="harptos-today-label">{{localize "fvtt-mod-harptos.today.label"}}</span>
+        <strong class="harptos-today-date">{{today.text}}</strong>
+      </div>
+      {{#if today.festival}}<p class="harptos-today-note">{{today.festival}}</p>{{/if}}
+      {{#if next}}
+        <p class="harptos-next">
+          <span class="harptos-next-label">{{localize "fvtt-mod-harptos.next.label"}}</span>
+          <button type="button" class="harptos-link" data-action="jump" data-year="{{next.year}}" data-month="{{next.month}}">{{next.name}}</button>,
+          <span class="harptos-next-away">{{next.away}}</span>
+          <span class="harptos-next-where">({{next.where}})</span>
+        </p>
+      {{/if}}
+    </header>
+
+    <nav class="harptos-nav">
+      <button type="button" class="harptos-turn" data-action="prev" aria-label="{{localize "fvtt-mod-harptos.nav.prev"}}" data-tooltip="{{localize "fvtt-mod-harptos.nav.prev"}}"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="harptos-month">
+        <h2 class="harptos-month-name">{{month.name}}</h2>
+        <p class="harptos-month-sub">{{month.common}} · {{month.year}}{{#if month.shieldmeet}} · {{month.shieldmeet}}{{/if}}</p>
+      </div>
+      <button type="button" class="harptos-turn" data-action="next" aria-label="{{localize "fvtt-mod-harptos.nav.next"}}" data-tooltip="{{localize "fvtt-mod-harptos.nav.next"}}"><i class="fa-solid fa-chevron-right"></i></button>
+    </nav>
+
+    <div class="harptos-grid" role="grid" aria-label="{{month.name}}">
+      {{#each tendays}}
+        <div class="harptos-tenday" role="row">
+          <span class="harptos-tenday-label">{{label}}</span>
+          {{#each days}}
+            <button type="button" role="gridcell"
+              class="harptos-day{{#if today}} is-today{{/if}}{{#if picked}} is-picked{{/if}}"
+              {{#if @root.gm}}data-action="pick"{{else}}tabindex="-1"{{/if}}
+              data-year="{{year}}" data-month="{{month}}" data-day="{{day}}"
+              aria-label="{{title}}" {{#if today}}aria-current="date"{{/if}}>{{name}}</button>
+          {{/each}}
+        </div>
+      {{/each}}
+    </div>
+
+    {{#if festivals.length}}
+      <div class="harptos-festivals">
+        {{#each festivals}}
+          <button type="button"
+            class="harptos-festival{{#if today}} is-today{{/if}}{{#if picked}} is-picked{{/if}}"
+            {{#if @root.gm}}data-action="pick"{{else}}tabindex="-1"{{/if}}
+            data-year="{{year}}" data-festival="{{festival}}"
+            aria-label="{{title}}" {{#if today}}aria-current="date"{{/if}}>
+            <span class="harptos-festival-kind">{{localize "fvtt-mod-harptos.festivalDay"}}</span>
+            <span class="harptos-festival-name">{{name}}</span>
+            <span class="harptos-festival-note">{{note}}</span>
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    <footer class="harptos-foot">
+      <div class="harptos-year">
+        <span class="harptos-year-heading">{{yearHeading}}</span>
+        <ul class="harptos-year-list">
+          {{#each yearFestivals}}
+            <li>
+              <button type="button" class="harptos-chip{{#if today}} is-today{{/if}}{{#if here}} is-here{{/if}}"
+                data-action="jump" data-year="{{@root.viewYear}}" data-month="{{month}}" data-tooltip="{{where}}">{{name}}</button>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+      {{#unless onPage}}
+        <button type="button" class="harptos-home" data-action="home"><i class="fa-solid fa-rotate-left"></i> {{localize "fvtt-mod-harptos.nav.home"}}</button>
+      {{/unless}}
+    </footer>
+
+    {{#if gm}}
+      <div class="harptos-gm">
+        <span class="harptos-gm-label">{{localize "fvtt-mod-harptos.gm.label"}}</span>
+        <button type="button" data-action="step" data-days="-1">{{localize "fvtt-mod-harptos.gm.back"}}</button>
+        <button type="button" data-action="step" data-days="1">{{localize "fvtt-mod-harptos.gm.forward"}}</button>
+        <button type="button" data-action="step" data-days="10">{{localize "fvtt-mod-harptos.gm.tenday"}}</button>
+        {{#if picked}}
+          <button type="button" class="harptos-gm-set" data-action="set" {{#if picked.isToday}}disabled{{/if}}>{{localize "fvtt-mod-harptos.gm.set"}} {{picked.text}}</button>
+        {{else}}
+          <span class="harptos-gm-hint">{{localize "fvtt-mod-harptos.gm.hint"}}</span>
+        {{/if}}
+      </div>
+    {{/if}}
+  {{/unless}}
+</div>

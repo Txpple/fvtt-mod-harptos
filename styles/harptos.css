@@ -1,0 +1,428 @@
+/* Open Roll 5e: Harptos. The calendar window is a parchment page: serif type, rust headings, the
+   days as a grid of three tendays, festival days as banners under the month they follow. Every
+   colour is the window's own, so it reads the same under Foundry's light and dark themes. */
+
+.harptos-css-probe {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The sidebar button's painted picture, only while Card Catalogue paints the other tabs (its class
+   on the body): the glyph's ::before carries the picture, its URL the button's variable. */
+body.cardcatalogue-tab-icons #sidebar-tabs .harptos-tab-icon {
+  position: relative;
+}
+
+body.cardcatalogue-tab-icons #sidebar-tabs .harptos-tab-icon::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--harptos-tab-icon) center / contain no-repeat;
+}
+
+/* ---------------------------------------- the window */
+
+.application.harptos {
+  --hp-paper: #f3e7cf;
+  --hp-paper-deep: #e7d6b4;
+  --hp-ink: #2e2416;
+  --hp-ink-soft: #6a5a42;
+  --hp-rust: #8c2f1b;
+  --hp-rust-deep: #6f2112;
+  --hp-gold: #b88a2c;
+  --hp-line: #c9b48a;
+}
+
+.application.harptos .window-content {
+  padding: 0;
+  background: var(--hp-paper);
+  color: var(--hp-ink);
+}
+
+.harptos-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 1.1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  color: var(--hp-ink);
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #fbf3e0 0%,
+    var(--hp-paper) 55%,
+    var(--hp-paper-deep) 100%
+  );
+}
+
+.harptos-page p {
+  margin: 0;
+}
+
+.harptos-page button {
+  font-family: inherit;
+  color: var(--hp-ink);
+  box-shadow: none;
+  text-shadow: none;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  line-height: 1.2;
+}
+
+.harptos-off,
+.harptos-off-hint {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.harptos-off-hint {
+  color: var(--hp-ink-soft);
+  font-size: 0.85rem;
+  padding-top: 0;
+}
+
+/* ---------------------------------------- today and the next festival */
+
+.harptos-today {
+  padding: 0.6rem 0.9rem;
+  background: rgba(140, 47, 27, 0.08);
+  border: 1px solid var(--hp-line);
+  border-left: 4px solid var(--hp-rust);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.harptos-today-label {
+  color: var(--hp-ink-soft);
+  margin-right: 0.35rem;
+}
+
+.harptos-today-date {
+  font-size: 1.3rem;
+  color: var(--hp-rust-deep);
+}
+
+.harptos-today-note {
+  font-style: italic;
+  color: var(--hp-ink-soft);
+}
+
+.harptos-next-label {
+  color: var(--hp-ink-soft);
+}
+
+.harptos-next-where {
+  color: var(--hp-ink-soft);
+}
+
+.harptos-page button.harptos-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  font-weight: bold;
+  color: var(--hp-rust);
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+
+.harptos-page button.harptos-link:hover {
+  color: var(--hp-rust-deep);
+  text-decoration: underline;
+}
+
+/* ---------------------------------------- the month's heading and the page turners */
+
+.harptos-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.harptos-month {
+  flex: 1;
+  text-align: center;
+}
+
+.harptos-page .harptos-month-name {
+  margin: 0;
+  border: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  color: var(--hp-rust);
+}
+
+.harptos-month-sub {
+  color: var(--hp-ink-soft);
+  font-style: italic;
+}
+
+.harptos-page button.harptos-turn {
+  flex: 0 0 2.4rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--hp-line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--hp-rust);
+  cursor: pointer;
+}
+
+.harptos-page button.harptos-turn:hover {
+  background: var(--hp-rust);
+  border-color: var(--hp-rust);
+  color: #fff7e6;
+}
+
+/* ---------------------------------------- the three tendays */
+
+.harptos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.harptos-tenday {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.3rem;
+}
+
+.harptos-tenday-label {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hp-ink-soft);
+  border-bottom: 1px solid var(--hp-line);
+  padding-bottom: 0.1rem;
+}
+
+.harptos-page button.harptos-day {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--hp-line);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 1.05rem;
+  cursor: default;
+}
+
+.harptos-page button[data-action="pick"] {
+  cursor: pointer;
+}
+
+.harptos-page button.harptos-day[data-action="pick"]:hover,
+.harptos-page button.harptos-festival[data-action="pick"]:hover {
+  border-color: var(--hp-rust);
+}
+
+.harptos-page button.harptos-day.is-today {
+  background: var(--hp-rust);
+  border-color: var(--hp-rust-deep);
+  color: #fff7e6;
+  font-weight: bold;
+  box-shadow:
+    0 0 0 2px var(--hp-paper),
+    0 0 0 4px var(--hp-rust);
+}
+
+.harptos-page button.is-picked {
+  outline: 2px dashed var(--hp-gold);
+  outline-offset: 1px;
+}
+
+/* ---------------------------------------- the festival days after the month */
+
+.harptos-festivals {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.harptos-page button.harptos-festival {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0.75rem 0.55rem;
+  border: 1px solid var(--hp-gold);
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(184, 138, 44, 0.22), rgba(184, 138, 44, 0.08));
+  text-align: center;
+  white-space: normal;
+  cursor: default;
+}
+
+.harptos-festival-kind {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hp-ink-soft);
+}
+
+.harptos-festival-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--hp-rust);
+}
+
+.harptos-festival-note {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--hp-ink-soft);
+}
+
+.harptos-page button.harptos-festival.is-today {
+  background: var(--hp-rust);
+  border-color: var(--hp-rust-deep);
+  box-shadow:
+    0 0 0 2px var(--hp-paper),
+    0 0 0 4px var(--hp-rust);
+}
+
+.harptos-festival.is-today .harptos-festival-kind,
+.harptos-festival.is-today .harptos-festival-name,
+.harptos-festival.is-today .harptos-festival-note {
+  color: #fff7e6;
+}
+
+/* ---------------------------------------- the year's festivals, and the way back to today */
+
+.harptos-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--hp-line);
+  padding-top: 0.6rem;
+}
+
+.harptos-year {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.harptos-year-heading {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hp-ink-soft);
+}
+
+.harptos-page .harptos-year-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.harptos-page .harptos-year-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.harptos-page button.harptos-chip {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--hp-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.harptos-page button.harptos-chip:hover,
+.harptos-page button.harptos-chip.is-here {
+  border-color: var(--hp-gold);
+  background: rgba(184, 138, 44, 0.2);
+}
+
+.harptos-page button.harptos-chip.is-today {
+  background: var(--hp-rust);
+  border-color: var(--hp-rust-deep);
+  color: #fff7e6;
+}
+
+.harptos-page button.harptos-home {
+  flex: 0 0 auto;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--hp-rust);
+  border-radius: 3px;
+  background: none;
+  color: var(--hp-rust);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.harptos-page button.harptos-home:hover {
+  background: var(--hp-rust);
+  color: #fff7e6;
+}
+
+/* ---------------------------------------- the GM's strip */
+
+.harptos-gm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px dashed var(--hp-ink-soft);
+  border-radius: 3px;
+  background: rgba(46, 36, 22, 0.06);
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.82rem;
+}
+
+.harptos-gm-label {
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: var(--hp-ink-soft);
+  margin-right: 0.2rem;
+}
+
+.harptos-gm-hint {
+  color: var(--hp-ink-soft);
+  font-style: italic;
+}
+
+.harptos-page .harptos-gm button {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--hp-ink-soft);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.harptos-page .harptos-gm button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.harptos-page .harptos-gm button.harptos-gm-set {
+  border-color: var(--hp-rust);
+  color: var(--hp-rust-deep);
+  font-weight: bold;
+}
+
+.harptos-page .harptos-gm button:hover:not(:disabled) {
+  background: var(--hp-ink);
+  color: var(--hp-paper);
+}
