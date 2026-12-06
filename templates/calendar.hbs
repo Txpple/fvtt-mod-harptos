@@ -4,33 +4,44 @@
     {{#if next}}<p class="harptos-next">{{next}}</p>{{/if}}
   </header>
 
-  <nav class="harptos-nav">
+  <div class="harptos-months">
     <button type="button" class="harptos-turn" data-action="prev" aria-label="{{localize "fvtt-mod-harptos.prev"}}" data-tooltip="{{localize "fvtt-mod-harptos.prev"}}"><i class="fa-solid fa-chevron-left"></i></button>
-    <div class="harptos-month">
-      <h2 class="harptos-month-name">{{month}}</h2>
-      <p class="harptos-month-sub">{{year}}</p>
-    </div>
-    <button type="button" class="harptos-turn" data-action="next" aria-label="{{localize "fvtt-mod-harptos.next.month"}}" data-tooltip="{{localize "fvtt-mod-harptos.next.month"}}"><i class="fa-solid fa-chevron-right"></i></button>
-  </nav>
 
-  <div class="harptos-grid">
-    {{#each tendays}}
-      <div class="harptos-tenday">
-        {{#each this}}<span class="harptos-day{{#if today}} is-today{{/if}}">{{day}}</span>{{/each}}
-      </div>
-    {{/each}}
-  </div>
-
-  {{#if festivals.length}}
-    <div class="harptos-festivals">
-      {{#each festivals}}
-        <div class="harptos-festival{{#if today}} is-today{{/if}}" data-tooltip="{{info}}" data-tooltip-direction="UP" aria-label="{{info}}">
-          <span class="harptos-festival-kind">{{localize "fvtt-mod-harptos.festivalDay"}}</span>
-          <span class="harptos-festival-name">{{name}}</span>
+    {{#each months}}
+      <section class="harptos-month-panel">
+        <div class="harptos-month">
+          <h2 class="harptos-month-name">{{month}}</h2>
+          <p class="harptos-month-sub">{{year}}</p>
         </div>
-      {{/each}}
-    </div>
-  {{/if}}
+
+        <div class="harptos-grid">
+          {{#each tendays}}
+            <div class="harptos-tenday">
+              {{#each this}}<span class="harptos-day{{#if today}} is-today{{/if}}">{{day}}</span>{{/each}}
+            </div>
+          {{/each}}
+          {{#if festivals.length}}
+            <div class="harptos-tenday">
+              {{#each festivals}}<span class="harptos-day is-festival{{#if today}} is-today{{/if}}" data-tooltip="{{info}}" data-tooltip-direction="UP" aria-label="{{info}}">{{name}}</span>{{/each}}
+            </div>
+          {{/if}}
+        </div>
+
+        {{#if festivals.length}}
+          <div class="harptos-festivals">
+            {{#each festivals}}
+              <div class="harptos-festival{{#if today}} is-today{{/if}}" data-tooltip="{{info}}" data-tooltip-direction="UP" aria-label="{{info}}">
+                <span class="harptos-festival-kind">{{localize "fvtt-mod-harptos.festivalDay"}}</span>
+                <span class="harptos-festival-name">{{name}}</span>
+              </div>
+            {{/each}}
+          </div>
+        {{/if}}
+      </section>
+    {{/each}}
+
+    <button type="button" class="harptos-turn" data-action="next" aria-label="{{localize "fvtt-mod-harptos.next.month"}}" data-tooltip="{{localize "fvtt-mod-harptos.next.month"}}"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
 
   {{#if gm}}
     <div class="harptos-gm">

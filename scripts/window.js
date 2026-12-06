@@ -1,6 +1,7 @@
 /**
- * The calendar window: one month of the Calendar of Harptos at a time, today marked, every
- * festival labelled, the next festival named. Anyone turns the months; only a GM's window has
+ * The calendar window: two months of the Calendar of Harptos side by side (the page and the one
+ * after it), today marked, every festival a green day in the grid with its info on mouseover and
+ * a banner under its month, the next festival named. Anyone turns the months; only a GM's window has
  * the two buttons that move the date. One window per client, reused.
  */
 
@@ -21,13 +22,29 @@ function dateText(date) {
   return t("date.day", { day: date.day, month: t(`months.${MONTHS[date.month]}`), year: date.year });
 }
 
+/** One month for the template: its name, year, tendays, and the festival days that follow it. */
+function monthContext({ year, month }, now) {
+  const page = monthPage(year, month, { today: now });
+  const monthName = t(`months.${page.key}`);
+  return {
+    month: monthName,
+    year: t("year", { year }),
+    tendays: page.tendays.map(row => row.days),
+    festivals: page.festivals.map(f => ({
+      ...f,
+      name: t(`festivals.${f.festival}`),
+      info: t(`festivalInfo.${f.festival}`, { month: monthName })
+    }))
+  };
+}
+
 export class CalendarWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "harptos-calendar",
     classes: ["harptos"],
     tag: "section",
     window: { title: `${MODULE_ID}.title`, icon: "fa-solid fa-calendar-days", resizable: false },
-    position: { width: 620, height: "auto" },
+    position: { width: 1120, height: "auto" },
     actions: {
       prev: CalendarWindow.#onTurn,
       next: CalendarWindow.#onTurn,
@@ -63,7 +80,6 @@ export class CalendarWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext() {
     const now = today();
     const view = this.#page(now);
-    const page = monthPage(view.year, view.month, { today: now });
     const next = nextFestival(now);
     return {
       gm: game.user.isGM,
@@ -71,14 +87,7 @@ export class CalendarWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       next: next
         ? t(next.days === 1 ? "next.tomorrow" : "next.inDays", { festival: t(`festivals.${next.key}`), days: next.days })
         : "",
-      month: t(`months.${page.key}`),
-      year: t("year", { year: view.year }),
-      tendays: page.tendays.map(row => row.days),
-      festivals: page.festivals.map(f => ({
-        ...f,
-        name: t(`festivals.${f.festival}`),
-        info: t(`festivalInfo.${f.festival}`, { month: t(`months.${page.key}`) })
-      }))
+      months: [view, stepMonth(view, 1)].map(m => monthContext(m, now))
     };
   }
 

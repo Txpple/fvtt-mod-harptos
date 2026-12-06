@@ -5,7 +5,7 @@ calendar button directly after Scenes opens the Calendar of Harptos on today's p
 next one named; players turn the months, only a GM changes the date. Part of Open Roll 5e (the suite repo is `..`,
 its CLAUDE.md has the family's conventions). Plain ES modules, no build step, no libWrapper, no socketlib, MIT.
 
-**State (2026-12-06).** 0.1.2 released and on prod: the GM's two buttons labelled *GM only*, the festival days green with what each is on mouseover (the DM). Built for Echoes of Halruaa on the DM's ask ("make a new
+**State (2026-12-06).** 0.1.3 released and on prod: two months side by side (the page and the next), each festival a green day after 30 in the grid with its info on mouseover, and its banner under its month only (the DM). 0.1.2 labelled the GM's two buttons _GM only_. Built for Echoes of Halruaa on the DM's ask ("make a new
 module, with a button placed after Scenes, and its own art like a calendar, that shows the FR calendar … only the
 GM can advance the date. players can flip through the months, though. all the feast/festivals are labeled"), and
 what he wanted it for: "a separate discreet calander for me to track the days, for plot purposes". 0.1.0 put the
