@@ -38,6 +38,15 @@
       "shieldmeet": "Shieldmeet",
       "highharvestide": "Highharvestide",
       "feastOfTheMoon": "The Feast of the Moon"
+    },
+    "gmOnly": "GM only",
+    "festivalInfo": {
+      "midwinter": "Midwinter, the day after 30 {month}. The middle of winter: a day for making plans and renewing old ties.",
+      "greengrass": "Greengrass, the day after 30 {month}. The first day of spring, welcomed with flowers.",
+      "midsummer": "Midsummer, the day after 30 {month}. A night of feasting, music and love.",
+      "shieldmeet": "Shieldmeet, the day after Midsummer, once every four years. A day of open councils and renewed agreements.",
+      "highharvestide": "Highharvestide, the day after 30 {month}. The harvest feast, before the roads close for winter.",
+      "feastOfTheMoon": "The Feast of the Moon, the day after 30 {month}. A day for remembering the dead and telling their stories."
     }
   }
 }

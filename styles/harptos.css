@@ -27,6 +27,8 @@ body.cardcatalogue-tab-icons #sidebar-tabs .harptos-tab-icon::before {
   --hp-rust-deep: #6f2112;
   --hp-gold: #b88a2c;
   --hp-line: #c9b48a;
+  --hp-green: #3d7a3a;
+  --hp-green-deep: #2c5c2a;
 }
 
 .application.harptos .window-content {
@@ -161,22 +163,23 @@ body.cardcatalogue-tab-icons #sidebar-tabs .harptos-tab-icon::before {
   align-items: center;
   gap: 0.15rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--hp-gold);
+  border: 1px solid var(--hp-green-deep);
   border-radius: 3px;
-  background: linear-gradient(180deg, rgba(184, 138, 44, 0.22), rgba(184, 138, 44, 0.08));
+  background: var(--hp-green);
+  cursor: help;
 }
 
 .harptos-festival-kind {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--hp-ink-soft);
+  color: #e3f0dc;
 }
 
 .harptos-festival-name {
   font-size: 1.2rem;
   font-weight: bold;
-  color: var(--hp-rust);
+  color: #fffbea;
 }
 
 .harptos-festival.is-today {
@@ -194,10 +197,21 @@ body.cardcatalogue-tab-icons #sidebar-tabs .harptos-tab-icon::before {
 
 .harptos-gm {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 0.4rem;
   padding-top: 0.6rem;
   border-top: 1px solid var(--hp-line);
+}
+
+.harptos-gm-label {
+  margin-right: auto;
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hp-ink-soft);
 }
 
 .harptos-page .harptos-gm button {

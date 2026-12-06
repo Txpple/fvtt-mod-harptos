@@ -74,7 +74,11 @@ export class CalendarWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       month: t(`months.${page.key}`),
       year: t("year", { year: view.year }),
       tendays: page.tendays.map(row => row.days),
-      festivals: page.festivals.map(f => ({ ...f, name: t(`festivals.${f.festival}`) }))
+      festivals: page.festivals.map(f => ({
+        ...f,
+        name: t(`festivals.${f.festival}`),
+        info: t(`festivalInfo.${f.festival}`, { month: t(`months.${page.key}`) })
+      }))
     };
   }
 

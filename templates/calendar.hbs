@@ -24,7 +24,7 @@
   {{#if festivals.length}}
     <div class="harptos-festivals">
       {{#each festivals}}
-        <div class="harptos-festival{{#if today}} is-today{{/if}}">
+        <div class="harptos-festival{{#if today}} is-today{{/if}}" data-tooltip="{{info}}" data-tooltip-direction="UP" aria-label="{{info}}">
           <span class="harptos-festival-kind">{{localize "fvtt-mod-harptos.festivalDay"}}</span>
           <span class="harptos-festival-name">{{name}}</span>
         </div>
@@ -34,6 +34,7 @@
 
   {{#if gm}}
     <div class="harptos-gm">
+      <span class="harptos-gm-label">{{localize "fvtt-mod-harptos.gmOnly"}}</span>
       <button type="button" data-action="step" data-days="-1">{{localize "fvtt-mod-harptos.back"}}</button>
       <button type="button" data-action="step" data-days="1">{{localize "fvtt-mod-harptos.forward"}}</button>
     </div>
